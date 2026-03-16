@@ -1,0 +1,76 @@
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    encoding:
+      enabled: true
+      charset: UTF-8
+      force: true
+
+spring:
+  mail:
+    host: smtp.qq.com
+    port: 465
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
+    protocol: smtp
+    properties:
+      mail:
+        smtp:
+          auth: true
+          ssl:
+            enable: true
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      connection-init-sql: "SET time_zone = '+00:00'"
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: false
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+
+logging:
+  level:
+    "[com.zkx.fsrsvocab]": warn
+    "[org.springframework]": warn
+
+app:
+  jwt:
+    issuer: fsrs-vocab
+    secret: ${APP_JWT_SECRET}
+    access-token-ttl: 7d
+
+  swagger:
+    enabled: false
+
+  cors:
+    allowed-origin-patterns: ${APP_CORS_ORIGINS}
+
+  email:
+    from: ${APP_EMAIL_FROM:FSRS Vocab}
+    subject: ${APP_EMAIL_SUBJECT:fsrs-vocab验证码}
+    brand-name: ${APP_EMAIL_BRAND:FSRS Vocab}
+    support-email: ${APP_EMAIL_SUPPORT:}
+    support-url: ${APP_EMAIL_SUPPORT_URL:}
+    template-path: ${APP_EMAIL_TEMPLATE:classpath:templates/email/verification.html}
+    async-enabled: ${APP_EMAIL_ASYNC:false}
+    retry:
+      max-attempts: ${APP_EMAIL_RETRY_MAX:3}
+      backoff-ms: ${APP_EMAIL_RETRY_BACKOFF_MS:600}
+
+  ws:
+    allowed-origin-patterns: ${APP_WS_ORIGINS}
+    allow-query-token: false

@@ -1,0 +1,84 @@
+{
+  "properties": [
+    {
+      "name": "app.swagger.enabled",
+      "type": "java.lang.Boolean",
+      "description": "Enable/disable Swagger UI."
+    },
+    {
+      "name": "app.cors.allowed-origin-patterns",
+      "type": "java.util.List<java.lang.String>",
+      "description": "CORS allowed origin patterns."
+    },
+    {
+      "name": "app.ws.allowed-origin-patterns",
+      "type": "java.util.List<java.lang.String>",
+      "description": "WebSocket allowed origin patterns."
+    },
+    {
+      "name": "app.ws.allow-query-token",
+      "type": "java.lang.Boolean",
+      "description": "Allow JWT token in WebSocket query parameter."
+    },
+    {
+      "name": "app.email.from",
+      "type": "java.lang.String",
+      "description": "Email sender display name."
+    },
+    {
+      "name": "app.email.subject",
+      "type": "java.lang.String",
+      "description": "Email subject for verification codes."
+    },
+    {
+      "name": "app.email.brand-name",
+      "type": "java.lang.String",
+      "description": "Brand name used in email templates."
+    },
+    {
+      "name": "app.email.support-email",
+      "type": "java.lang.String",
+      "description": "Support email address."
+    },
+    {
+      "name": "app.email.support-url",
+      "type": "java.lang.String",
+      "description": "Support website URL."
+    },
+    {
+      "name": "app.email.template-path",
+      "type": "java.lang.String",
+      "description": "Path to the email verification template."
+    },
+    {
+      "name": "app.email.async-enabled",
+      "type": "java.lang.Boolean",
+      "description": "Enable async email sending."
+    },
+    {
+      "name": "app.email.retry.max-attempts",
+      "type": "java.lang.Integer",
+      "description": "Max retry attempts for email sending."
+    },
+    {
+      "name": "app.email.retry.backoff-ms",
+      "type": "java.lang.Long",
+      "description": "Backoff in milliseconds between email retries."
+    },
+    {
+      "name": "app.jwt.issuer",
+      "type": "java.lang.String",
+      "description": "JWT token issuer claim."
+    },
+    {
+      "name": "app.jwt.secret",
+      "type": "java.lang.String",
+      "description": "HMAC secret for signing JWT tokens."
+    },
+    {
+      "name": "app.jwt.access-token-ttl",
+      "type": "java.time.Duration",
+      "description": "JWT access token time-to-live."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+spring:
+  profiles:
+    default: dev
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      database: 0
+      password: ${REDIS_PASSWORD:}
+
+  datasource:
+    hikari:
+      # Keep DB sessions on UTC so DATETIME columns have stable semantics.
+      connection-init-sql: "SET time_zone = '+00:00'"

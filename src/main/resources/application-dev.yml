@@ -1,0 +1,76 @@
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    encoding:
+      enabled: true
+      charset: UTF-8
+      force: true
+
+spring:
+  mail:
+    host: smtp.qq.com
+    port: 465
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
+    protocol: smtp
+    properties:
+      mail:
+        smtp:
+          auth: true
+          ssl:
+            enable: true
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # Dev defaults target a local MySQL instance.
+    url: ${DB_URL:jdbc:mysql://localhost:3306/fsrs_vocab?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&sessionVariables=time_zone='%2B00:00'}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: 5
+      connection-timeout: 3000
+      connection-init-sql: "SET time_zone = '+00:00'"
+
+  flyway:
+    enabled: true
+    # Dev can opt into demo seed data with the `seed` profile.
+    locations: classpath:db/migration,classpath:db/dev_seed
+    out-of-order: true
+    baseline-on-migrate: true
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+
+logging:
+  level:
+    "[com.zkx.fsrsvocab]": info
+
+app:
+  jwt:
+    issuer: fsrs-vocab
+    secret: ${APP_JWT_SECRET:}
+    access-token-ttl: 7d
+
+  swagger:
+    enabled: true
+
+  cors:
+    allowed-origin-patterns: ${APP_CORS_ORIGINS:http://localhost:*,http://127.0.0.1:*}
+
+  email:
+    from: ${APP_EMAIL_FROM:FSRS Vocab}
+    subject: ${APP_EMAIL_SUBJECT:fsrs-vocab验证码}
+    brand-name: ${APP_EMAIL_BRAND:FSRS Vocab}
+    support-email: ${APP_EMAIL_SUPPORT:}
+    support-url: ${APP_EMAIL_SUPPORT_URL:}
+    template-path: ${APP_EMAIL_TEMPLATE:classpath:templates/email/verification.html}
+    async-enabled: ${APP_EMAIL_ASYNC:false}
+    retry:
+      max-attempts: ${APP_EMAIL_RETRY_MAX:3}
+      backoff-ms: ${APP_EMAIL_RETRY_BACKOFF_MS:600}
+
+  ws:
+    allowed-origin-patterns: ${APP_WS_ORIGINS:http://localhost:*,http://127.0.0.1:*}
+    # Dev keeps query-token fallback available for clients that cannot set CONNECT headers.
+    allow-query-token: true

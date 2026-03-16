@@ -1,0 +1,10 @@
+spring:
+  config:
+    activate:
+      on-profile: seed
+
+  flyway:
+    # include demo seed data (V999) only when seed profile is explicitly enabled
+    locations: classpath:db/migration,classpath:db/dev_seed
+    # Seed data uses a high version (V999), so later schema migrations must be allowed to run out of order.
+    out-of-order: true
